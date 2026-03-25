@@ -380,7 +380,4 @@ This project is open source. Add a `LICENSE` file to specify reuse terms.
 ---
 
 <div align="center">
-
-**#JetpackCompose #AndroidDev #Kotlin #SideProject #AppDevelopment #BuildInPublic #MindMatrix #MaterialDesign3 #MobileUI #StudentDeveloper #TechCommunity #MindMatrixEd**
-
 </div>
