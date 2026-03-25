@@ -31,17 +31,19 @@ A modern **Android app** to manage your code snippets with **AI-powered explanat
 
 <div align="center">
 
-<a href="https://raw.githubusercontent.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/main/screenshots/snipflow_demo.webm">
+<a href="https://github.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/blob/main/screenshots/snipflow_demo_github.mp4">
   <img src="./screenshots/09_snapcode_export.png" width="280" alt="Watch SnipFlow demo" />
 </a>
 
-**Direct Video:** [Open Demo Video](https://raw.githubusercontent.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/main/screenshots/snipflow_demo.webm)
+**GitHub Preview Video:** [snipflow_demo_github.mp4](https://github.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/blob/main/screenshots/snipflow_demo_github.mp4)
 
-**GitHub File Page:** [snipflow_demo.webm](https://github.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/blob/main/screenshots/snipflow_demo.webm)
+**Direct MP4:** [Open Demo Video](https://raw.githubusercontent.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/main/screenshots/snipflow_demo_github.mp4)
 
-GitHub does not preview this 66 MB video inline on the file page. Use the **Direct Video** link above to play or download it reliably.
+**Full Quality WebM:** [snipflow_demo.webm](https://raw.githubusercontent.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/main/screenshots/snipflow_demo.webm)
 
-<video src="https://raw.githubusercontent.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/main/screenshots/snipflow_demo.webm" controls width="320"></video>
+The MP4 version is compressed for GitHub preview and faster loading. The original WebM is still available above if you want the full recording quality.
+
+<video src="https://raw.githubusercontent.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/main/screenshots/snipflow_demo_github.mp4" controls width="320"></video>
 
 </div>
 
