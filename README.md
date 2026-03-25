@@ -39,9 +39,7 @@ A modern **Android app** to manage your code snippets with **AI-powered explanat
 
 **Direct MP4:** [Open Demo Video](https://raw.githubusercontent.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/main/screenshots/snipflow_demo_github.mp4)
 
-**Full Quality WebM:** [snipflow_demo.webm](https://raw.githubusercontent.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/main/screenshots/snipflow_demo.webm)
-
-The MP4 version is compressed for GitHub preview and faster loading. The original WebM is still available above if you want the full recording quality.
+The MP4 version is optimized for GitHub preview, faster loading, and reliable playback directly from the repository.
 
 <video src="https://raw.githubusercontent.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/main/screenshots/snipflow_demo_github.mp4" controls width="320"></video>
 
