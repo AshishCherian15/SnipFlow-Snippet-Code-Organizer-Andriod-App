@@ -31,9 +31,15 @@ A modern **Android app** to manage your code snippets with **AI-powered explanat
 
 <div align="center">
 
-**Watch Demo:** [snipflow_demo.webm](./screenshots/snipflow_demo.webm)
+<a href="https://raw.githubusercontent.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/main/screenshots/snipflow_demo.webm">
+  <img src="./screenshots/09_snapcode_export.png" width="280" alt="Watch SnipFlow demo" />
+</a>
 
-If the inline player does not render on GitHub, open the link above to play or download the video directly.
+**Direct Video:** [Open Demo Video](https://raw.githubusercontent.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/main/screenshots/snipflow_demo.webm)
+
+**GitHub File Page:** [snipflow_demo.webm](https://github.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/blob/main/screenshots/snipflow_demo.webm)
+
+GitHub does not preview this 66 MB video inline on the file page. Use the **Direct Video** link above to play or download it reliably.
 
 <video src="https://raw.githubusercontent.com/AshishCherian15/SnipFlow-Snippet-Code-Organizer-Andriod-App/main/screenshots/snipflow_demo.webm" controls width="320"></video>
 
