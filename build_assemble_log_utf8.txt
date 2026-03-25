@@ -1,0 +1,363 @@
+﻿To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.usesSdkInManifest.disallowed=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+WARNING: The option setting 'android.sdk.defaultTargetSdkToCompileSdkIfUnset=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+WARNING: The option setting 'android.enableAppCompileTimeRClass=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+WARNING: The option setting 'android.builtInKotlin=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+WARNING: The option setting 'android.newDsl=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+WARNING: The option setting 'android.r8.optimizedResourceShrinking=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+WARNING: The option setting 'android.defaults.buildfeatures.resvalues=true' is deprecated.
+The current default is 'false'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+WARNING: The property android.dependency.excludeLibraryComponentsFromConstraints improves project import performance for very large projects. It should be enabled to improve performance.
+To suppress this warning, add android.generateSyncIssueWhenLibraryConstraintsAreEnabled=false to gradle.properties
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+
+> Task :app:compileDebugJavaWithJavac FAILED
+.\gradlew : C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSn
+ippetOrganizer\app\build\generated\ksp\debug\java\com\example\
+codesnippetorganizer\data\local\CollectionDao_Impl.java:31: 
+error: CollectionDao_Impl is not abstract and does not 
+override abstract method 
+updateCollection(CollectionEntity,Continuation<? super 
+Integer>) in CollectionDao
+At line:1 char:63
++ ... tudio\jbr"; .\gradlew assembleDebug --no-daemon > 
+build_assemble_log. ...
++                 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\ASHISH. 
+   ..n CollectionDao:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+public final class CollectionDao_Impl implements 
+CollectionDao {
+             ^
+C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrganiz
+er\app\build\generated\ksp\debug\java\com\example\codesnippeto
+rganizer\data\local\CollectionDao_Impl.java:99: error: name 
+clash: insertCollection(CollectionEntity,Continuation<Long>) 
+in CollectionDao_Impl and 
+insertCollection(CollectionEntity,Continuation<? super Long>) 
+in CollectionDao have the same erasure, yet neither overrides 
+the other
+  public Object insertCollection(final CollectionEntity 
+collection,
+                ^
+C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrganiz
+er\app\build\generated\ksp\debug\java\com\example\codesnippeto
+rganizer\data\local\CollectionDao_Impl.java:98: error: method 
+does not override or implement a method from a supertype
+  @Override
+  ^
+C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrganiz
+er\app\build\generated\ksp\debug\java\com\example\codesnippeto
+rganizer\data\local\CollectionDao_Impl.java:118: error: name 
+clash: 
+deleteCollection(CollectionEntity,Continuation<Integer>) in 
+CollectionDao_Impl and 
+deleteCollection(CollectionEntity,Continuation<? super 
+Integer>) in CollectionDao have the same erasure, yet neither 
+overrides the other
+  public Object deleteCollection(final CollectionEntity 
+collection,
+                ^
+C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrganiz
+er\app\build\generated\ksp\debug\java\com\example\codesnippeto
+rganizer\data\local\CollectionDao_Impl.java:117: error: 
+method does not override or implement a method from a 
+supertype
+  @Override
+  ^
+C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrganiz
+er\app\build\generated\ksp\debug\java\com\example\codesnippeto
+rganizer\data\local\CollectionDao_Impl.java:138: error: name 
+clash: 
+updateCollection(CollectionEntity,Continuation<Integer>) in 
+CollectionDao_Impl and 
+updateCollection(CollectionEntity,Continuation<? super 
+Integer>) in CollectionDao have the same erasure, yet neither 
+overrides the other
+  public Object updateCollection(final CollectionEntity 
+collection,
+                ^
+C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrganiz
+er\app\build\generated\ksp\debug\java\com\example\codesnippeto
+rganizer\data\local\CollectionDao_Impl.java:137: error: 
+method does not override or implement a method from a 
+supertype
+  @Override
+  ^
+C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrganiz
+er\app\build\generated\ksp\debug\java\com\example\codesnippeto
+rganizer\data\local\SnippetDao_Impl.java:33: error: 
+SnippetDao_Impl is not abstract and does not override 
+abstract method deleteSnippet(SnippetEntity,Continuation<? 
+super Integer>) in SnippetDao
+public final class SnippetDao_Impl implements SnippetDao {
+             ^
+C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrganiz
+er\app\build\generated\ksp\debug\java\com\example\codesnippeto
+rganizer\data\local\SnippetDao_Impl.java:157: error: name 
+clash: insertSnippet(SnippetEntity,Continuation<Long>) in 
+SnippetDao_Impl and 
+insertSnippet(SnippetEntity,Continuation<? super Long>) in 
+SnippetDao have the same erasure, yet neither overrides the 
+other
+  public Object insertSnippet(final SnippetEntity snippet, 
+final Continuation<Long> $completion) {
+                ^
+C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrganiz
+er\app\build\generated\ksp\debug\java\com\example\codesnippeto
+rganizer\data\local\SnippetDao_Impl.java:156: error: method 
+does not override or implement a method from a supertype
+  @Override
+  ^
+C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrganiz
+er\app\build\generated\ksp\debug\java\com\example\codesnippeto
+rganizer\data\local\SnippetDao_Impl.java:175: error: name 
+clash: deleteSnippet(SnippetEntity,Continuation<Integer>) in 
+SnippetDao_Impl and 
+deleteSnippet(SnippetEntity,Continuation<? super Integer>) in 
+SnippetDao have the same erasure, yet neither overrides the 
+other
+  public Object deleteSnippet(final SnippetEntity snippet,
+                ^
+C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrganiz
+er\app\build\generated\ksp\debug\java\com\example\codesnippeto
+rganizer\data\local\SnippetDao_Impl.java:174: error: method 
+does not override or implement a method from a supertype
+  @Override
+  ^
+C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrganiz
+er\app\build\generated\ksp\debug\java\com\example\codesnippeto
+rganizer\data\local\SnippetDao_Impl.java:195: error: name 
+clash: updateSnippet(SnippetEntity,Continuation<Integer>) in 
+SnippetDao_Impl and 
+updateSnippet(SnippetEntity,Continuation<? super Integer>) in 
+SnippetDao have the same erasure, yet neither overrides the 
+other
+  public Object updateSnippet(final SnippetEntity snippet,
+                ^
+C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrganiz
+er\app\build\generated\ksp\debug\java\com\example\codesnippeto
+rganizer\data\local\SnippetDao_Impl.java:194: error: method 
+does not override or implement a method from a supertype
+  @Override
+  ^
+C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrganiz
+er\app\build\generated\ksp\debug\java\com\example\codesnippeto
+rganizer\data\local\SnippetDao_Impl.java:391: error: name 
+clash: getSnippetById(int,Continuation<SnippetEntity>) in 
+SnippetDao_Impl and getSnippetById(int,Continuation<? super 
+SnippetEntity>) in SnippetDao have the same erasure, yet 
+neither overrides the other
+  public Object getSnippetById(final int id, final 
+Continuation<SnippetEntity> $completion) {
+                ^
+C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrganiz
+er\app\build\generated\ksp\debug\java\com\example\codesnippeto
+rganizer\data\local\SnippetDao_Impl.java:390: error: method 
+does not override or implement a method from a supertype
+  @Override
+  ^
+16 errors
+
+[Incubating] Problems report is available at: file:///C:/Users/ASHISH/.gemini/antigravity/scratch/CodeSnippetOrganizer/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugJavaWithJavac'.
+> Compilation failed; see the compiler output below.
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\CollectionDao_Impl.java:99: error: name 
+clash: insertCollection(CollectionEntity,Continuation<Long>) 
+in CollectionDao_Impl and 
+insertCollection(CollectionEntity,Continuation<? super Long>) 
+in CollectionDao have the same erasure, yet neither overrides 
+the other
+    public Object insertCollection(final CollectionEntity 
+collection,
+                  ^
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\CollectionDao_Impl.java:118: error: 
+name clash: 
+deleteCollection(CollectionEntity,Continuation<Integer>) in 
+CollectionDao_Impl and 
+deleteCollection(CollectionEntity,Continuation<? super 
+Integer>) in CollectionDao have the same erasure, yet neither 
+overrides the other
+    public Object deleteCollection(final CollectionEntity 
+collection,
+                  ^
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\CollectionDao_Impl.java:138: error: 
+name clash: 
+updateCollection(CollectionEntity,Continuation<Integer>) in 
+CollectionDao_Impl and 
+updateCollection(CollectionEntity,Continuation<? super 
+Integer>) in CollectionDao have the same erasure, yet neither 
+overrides the other
+    public Object updateCollection(final CollectionEntity 
+collection,
+                  ^
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\SnippetDao_Impl.java:157: error: name 
+clash: insertSnippet(SnippetEntity,Continuation<Long>) in 
+SnippetDao_Impl and 
+insertSnippet(SnippetEntity,Continuation<? super Long>) in 
+SnippetDao have the same erasure, yet neither overrides the 
+other
+    public Object insertSnippet(final SnippetEntity snippet, 
+final Continuation<Long> $completion) {
+                  ^
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\SnippetDao_Impl.java:175: error: name 
+clash: deleteSnippet(SnippetEntity,Continuation<Integer>) in 
+SnippetDao_Impl and 
+deleteSnippet(SnippetEntity,Continuation<? super Integer>) in 
+SnippetDao have the same erasure, yet neither overrides the 
+other
+    public Object deleteSnippet(final SnippetEntity snippet,
+                  ^
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\SnippetDao_Impl.java:195: error: name 
+clash: updateSnippet(SnippetEntity,Continuation<Integer>) in 
+SnippetDao_Impl and 
+updateSnippet(SnippetEntity,Continuation<? super Integer>) in 
+SnippetDao have the same erasure, yet neither overrides the 
+other
+    public Object updateSnippet(final SnippetEntity snippet,
+                  ^
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\SnippetDao_Impl.java:391: error: name 
+clash: getSnippetById(int,Continuation<SnippetEntity>) in 
+SnippetDao_Impl and getSnippetById(int,Continuation<? super 
+SnippetEntity>) in SnippetDao have the same erasure, yet 
+neither overrides the other
+    public Object getSnippetById(final int id, final 
+Continuation<SnippetEntity> $completion) {
+                  ^
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\CollectionDao_Impl.java:31: error: 
+CollectionDao_Impl is not abstract and does not override 
+abstract method 
+updateCollection(CollectionEntity,Continuation<? super 
+Integer>) in CollectionDao
+  public final class CollectionDao_Impl implements 
+CollectionDao {
+               ^
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\SnippetDao_Impl.java:33: error: 
+SnippetDao_Impl is not abstract and does not override 
+abstract method deleteSnippet(SnippetEntity,Continuation<? 
+super Integer>) in SnippetDao
+  public final class SnippetDao_Impl implements SnippetDao {
+               ^
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\CollectionDao_Impl.java:98: error: 
+method does not override or implement a method from a 
+supertype
+    @Override
+    ^
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\CollectionDao_Impl.java:117: error: 
+method does not override or implement a method from a 
+supertype
+    @Override
+    ^
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\CollectionDao_Impl.java:137: error: 
+method does not override or implement a method from a 
+supertype
+    @Override
+    ^
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\SnippetDao_Impl.java:156: error: method 
+does not override or implement a method from a supertype
+    @Override
+    ^
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\SnippetDao_Impl.java:174: error: method 
+does not override or implement a method from a supertype
+    @Override
+    ^
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\SnippetDao_Impl.java:194: error: method 
+does not override or implement a method from a supertype
+    @Override
+    ^
+  C:\Users\ASHISH\.gemini\antigravity\scratch\CodeSnippetOrgan
+izer\app\build\generated\ksp\debug\java\com\example\codesnippe
+torganizer\data\local\SnippetDao_Impl.java:390: error: method 
+does not override or implement a method from a supertype
+    @Override
+    ^
+  16 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation 
+error(s)
+> Run with --scan to get full insights from a Build Scan 
+(powered by Develocity).
+
+BUILD FAILED in 18s
+19 actionable tasks: 1 executed, 18 up-to-date

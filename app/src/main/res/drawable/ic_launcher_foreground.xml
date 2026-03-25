@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Gradient background circle -->
+    <group>
+        <path
+            android:pathData="M54,54m-40,0a40,40 0,1 1,80 0a40,40 0,1 1,-80 0"
+            android:fillColor="#6C63FF"/>
+    </group>
+
+    <!-- Inner glow circle -->
+    <group>
+        <path
+            android:pathData="M54,54m-32,0a32,32 0,1 1,64 0a32,32 0,1 1,-64 0"
+            android:fillColor="#7B73FF"/>
+    </group>
+
+    <!-- Code bracket left < -->
+    <group>
+        <path
+            android:pathData="M42,42 L32,54 L42,66"
+            android:strokeWidth="4"
+            android:strokeColor="#FFFFFF"
+            android:fillColor="#00000000"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"/>
+    </group>
+
+    <!-- Code bracket right > -->
+    <group>
+        <path
+            android:pathData="M66,42 L76,54 L66,66"
+            android:strokeWidth="4"
+            android:strokeColor="#FFFFFF"
+            android:fillColor="#00000000"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"/>
+    </group>
+
+    <!-- Slash in middle / -->
+    <group>
+        <path
+            android:pathData="M58,38 L50,70"
+            android:strokeWidth="3.5"
+            android:strokeColor="#E0DDFF"
+            android:fillColor="#00000000"
+            android:strokeLineCap="round"/>
+    </group>
+
+    <!-- Small flow dot 1 -->
+    <group>
+        <path
+            android:pathData="M54,30m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0"
+            android:fillColor="#B8B3FF"/>
+    </group>
+
+    <!-- Small flow dot 2 -->
+    <group>
+        <path
+            android:pathData="M54,78m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0"
+            android:fillColor="#B8B3FF"/>
+    </group>
+</vector>
