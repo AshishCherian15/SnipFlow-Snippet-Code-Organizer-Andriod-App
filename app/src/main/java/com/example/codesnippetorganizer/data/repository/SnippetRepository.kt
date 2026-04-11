@@ -4,15 +4,13 @@ import com.example.codesnippetorganizer.data.local.CollectionDao
 import com.example.codesnippetorganizer.data.local.CollectionEntity
 import com.example.codesnippetorganizer.data.local.SnippetDao
 import com.example.codesnippetorganizer.data.local.SnippetEntity
-import com.example.codesnippetorganizer.data.remote.GeminiApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
 class SnippetRepository(
     private val snippetDao: SnippetDao,
-    private val collectionDao: CollectionDao,
-    private val geminiApi: GeminiApi
+    private val collectionDao: CollectionDao
 ) {
     val allSnippets: Flow<List<SnippetEntity>> = snippetDao.getAllSnippets()
     val favoriteSnippets: Flow<List<SnippetEntity>> = snippetDao.getFavoriteSnippets()
@@ -29,10 +27,4 @@ class SnippetRepository(
     suspend fun insertCollection(collection: CollectionEntity) = withContext(Dispatchers.IO) { collectionDao.insertCollection(collection) }
     suspend fun deleteCollection(collection: CollectionEntity) = withContext(Dispatchers.IO) { collectionDao.deleteCollection(collection) }
     suspend fun updateCollection(collection: CollectionEntity) = withContext(Dispatchers.IO) { collectionDao.updateCollection(collection) }
-
-    suspend fun generateAndCacheAiExplanation(snippetId: Int) {
-        val snippet = withContext(Dispatchers.IO) { snippetDao.getSnippetById(snippetId) } ?: return
-        val explanation = geminiApi.getExplanation(snippet.code, snippet.language)
-        updateSnippet(snippet.copy(aiExplanation = explanation))
-    }
 }

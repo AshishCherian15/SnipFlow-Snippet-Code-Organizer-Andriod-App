@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.codesnippetorganizer.ui.viewmodel.AiProvider
 import com.example.codesnippetorganizer.ui.viewmodel.SnippetViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -24,6 +25,9 @@ fun SettingsScreen(
     val themeMode by viewModel.themeMode.collectAsState()
     val fontSize by viewModel.fontSize.collectAsState()
     val showLineNumbers by viewModel.showLineNumbers.collectAsState()
+    
+    val aiProvider by viewModel.aiProvider.collectAsState()
+    val aiApiKey by viewModel.aiApiKey.collectAsState()
 
     Scaffold(
         topBar = {
@@ -45,6 +49,50 @@ fun SettingsScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            // AI Configuration Section
+            SettingsSectionHeader("AI Assistant")
+            Card(
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                elevation = CardDefaults.cardElevation(2.dp)
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text("AI Provider", fontWeight = FontWeight.SemiBold)
+                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        AiProvider.values().forEach { provider ->
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                RadioButton(
+                                    selected = aiProvider == provider,
+                                    onClick = { viewModel.setAiProvider(provider) }
+                                )
+                                Text(provider.name, style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                    }
+                    
+                    OutlinedTextField(
+                        value = aiApiKey,
+                        onValueChange = { viewModel.setAiApiKey(it) },
+                        label = { Text("API Key") },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        singleLine = true,
+                        trailingIcon = {
+                            if (aiApiKey.isNotEmpty()) {
+                                IconButton(onClick = { viewModel.setAiApiKey("") }) {
+                                    Icon(Icons.Default.Clear, null)
+                                }
+                            }
+                        }
+                    )
+                    Text(
+                        "Your key is stored locally on this device.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                    )
+                }
+            }
+
             // Appearance Section
             SettingsSectionHeader("Appearance")
 
@@ -103,13 +151,6 @@ fun SettingsScreen(
                         steps = 13,
                         modifier = Modifier.fillMaxWidth()
                     )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text("10px", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f))
-                        Text("24px", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f))
-                    }
                 }
             }
 
@@ -120,15 +161,13 @@ fun SettingsScreen(
                 elevation = CardDefaults.cardElevation(2.dp)
             ) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
+                    modifier = Modifier.fillMaxWidth().padding(16.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column {
                         Text("Show Line Numbers", fontWeight = FontWeight.SemiBold)
-                        Text("Display line numbers in code preview", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                        Text("Display line numbers in preview", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                     }
                     Switch(
                         checked = showLineNumbers,
@@ -139,22 +178,17 @@ fun SettingsScreen(
 
             // About Section
             SettingsSectionHeader("About")
-
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 elevation = CardDefaults.cardElevation(2.dp)
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    SettingsInfoRow(Icons.Default.Info, "Version", "1.0.0")
+                    SettingsInfoRow(Icons.Default.Info, "Version", "1.1.0")
                     Divider()
-                    SettingsInfoRow(Icons.Default.Code, "Build", "Kotlin + Jetpack Compose")
+                    SettingsInfoRow(Icons.Default.AutoAwesome, "AI Multi-Engine", "Groq + Gemini")
                     Divider()
-                    SettingsInfoRow(Icons.Default.Storage, "Database", "Room (SQLite)")
-                    Divider()
-                    SettingsInfoRow(Icons.Default.AutoAwesome, "AI Engine", "Gemini AI (Mock)")
-                    Divider()
-                    SettingsInfoRow(Icons.Default.Palette, "Syntax", "highlight.js")
+                    SettingsInfoRow(Icons.Default.Palette, "Syntax Rendering", "WebView + highlight.js")
                 }
             }
 

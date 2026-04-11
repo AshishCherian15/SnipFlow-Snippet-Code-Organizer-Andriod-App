@@ -8,6 +8,7 @@ import com.example.codesnippetorganizer.data.local.AppDatabase
 import com.example.codesnippetorganizer.data.local.CollectionEntity
 import com.example.codesnippetorganizer.data.local.SnippetEntity
 import com.example.codesnippetorganizer.data.remote.GeminiApi
+import com.example.codesnippetorganizer.data.remote.GroqApi
 import com.example.codesnippetorganizer.data.repository.SnippetRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,6 +16,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 enum class FilterMode { ALL, FAVORITES }
+enum class AiProvider { GEMINI, GROQ }
 
 class SnippetViewModel(application: Application) : AndroidViewModel(application) {
     private val repository: SnippetRepository
@@ -64,9 +66,19 @@ class SnippetViewModel(application: Application) : AndroidViewModel(application)
     private val _showLineNumbers = MutableStateFlow(prefs.getBoolean("show_line_numbers", true))
     val showLineNumbers: StateFlow<Boolean> = _showLineNumbers.asStateFlow()
 
+    // AI Settings - DEFAULTING TO EMPTY FOR SECURITY
+    private val _aiProvider = MutableStateFlow(AiProvider.valueOf(prefs.getString("ai_provider", AiProvider.GROQ.name) ?: AiProvider.GROQ.name))
+    val aiProvider: StateFlow<AiProvider> = _aiProvider.asStateFlow()
+
+    private val _aiApiKey = MutableStateFlow(prefs.getString("ai_api_key", "") ?: "")
+    val aiApiKey: StateFlow<String> = _aiApiKey.asStateFlow()
+
+    private val geminiApi = GeminiApi()
+    private val groqApi = GroqApi()
+
     init {
         val database = AppDatabase.getDatabase(application)
-        repository = SnippetRepository(database.snippetDao(), database.collectionDao(), GeminiApi())
+        repository = SnippetRepository(database.snippetDao(), database.collectionDao())
 
         viewModelScope.launch {
             repository.allSnippets.collect { list ->
@@ -136,11 +148,29 @@ class SnippetViewModel(application: Application) : AndroidViewModel(application)
 
     fun generateAiExplanation(snippetId: Int) {
         viewModelScope.launch {
+            val snippet = repository.getSnippetById(snippetId) ?: return@launch
             _isAiLoading.value = true
-            repository.generateAndCacheAiExplanation(snippetId)
+            
+            val explanation = when (_aiProvider.value) {
+                AiProvider.GEMINI -> geminiApi.getExplanationWithKey(snippet.code, snippet.language, _aiApiKey.value)
+                AiProvider.GROQ -> groqApi.getExplanationWithKey(snippet.code, snippet.language, _aiApiKey.value)
+            }
+            
+            repository.updateSnippet(snippet.copy(aiExplanation = explanation))
             loadSnippetById(snippetId)
             _isAiLoading.value = false
         }
+    }
+
+    // AI Settings setters
+    fun setAiProvider(provider: AiProvider) {
+        _aiProvider.value = provider
+        prefs.edit().putString("ai_provider", provider.name).apply()
+    }
+
+    fun setAiApiKey(key: String) {
+        _aiApiKey.value = key
+        prefs.edit().putString("ai_api_key", key).apply()
     }
 
     // Collections
